@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>404 — Page Not Found</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-1: #0a0a18;
+    --bg-2: #1a0a2e;
+    --accent: #7c5cff;
+    --accent-2: #ff4d8d;
+    --text: #e8e8ff;
+    --muted: #8a8aa8;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(ellipse at top, var(--bg-2), var(--bg-1));
+    color: var(--text);
+    overflow: hidden;
+  }
+
+  #particles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .code {
+    font-size: clamp(8rem, 22vw, 16rem);
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    position: relative;
+    color: #fff;
+    text-shadow: 0 0 40px rgba(124, 92, 255, 0.4);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .code::before,
+  .code::after {
+    content: "404";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .code::before {
+    color: var(--accent-2);
+    animation: glitch-1 3s infinite linear alternate-reverse;
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+  }
+
+  .code::after {
+    color: var(--accent);
+    animation: glitch-2 2.5s infinite linear alternate-reverse;
+    clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  @keyframes glitch-1 {
+    0%   { transform: translate(0, 0); }
+    20%  { transform: translate(-3px, 2px); }
+    40%  { transform: translate(-2px, -2px); }
+    60%  { transform: translate(3px, 1px); }
+    80%  { transform: translate(1px, -1px); }
+    100% { transform: translate(0, 0); }
+  }
+
+  @keyframes glitch-2 {
+    0%   { transform: translate(0, 0); }
+    20%  { transform: translate(2px, -2px); }
+    40%  { transform: translate(3px, 2px); }
+    60%  { transform: translate(-2px, -1px); }
+    80%  { transform: translate(-3px, 1px); }
+    100% { transform: translate(0, 0); }
+  }
+
+  .title {
+    margin-top: 1rem;
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .subtitle {
+    margin-top: 0.75rem;
+    max-width: 520px;
+    color: var(--muted);
+    font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+    line-height: 1.6;
+  }
+
+  .actions {
+    margin-top: 2.25rem;
+    display: flex;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.6rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    box-shadow: 0 10px 30px -10px rgba(124, 92, 255, 0.6);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -12px rgba(255, 77, 141, 0.55);
+  }
+
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+  }
+
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-2px);
+  }
+
+  .btn svg { width: 16px; height: 16px; }
+
+  .footer {
+    position: fixed;
+    bottom: 1.25rem;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    z-index: 1;
+    letter-spacing: 0.05em;
+  }
+
+  .footer span { color: var(--accent-2); }
+
+  /* Scanline overlay */
+  .scanlines {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    mix-blend-mode: overlay;
+    opacity: 0.5;
+  }
+</style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <div class="scanlines"></div>
+
+  <main class="wrap">
+    <div class="code">404</div>
+    <h1 class="title">Lost in the void</h1>
+    <p class="subtitle">
+      The page you're looking for has drifted into deep space — or perhaps it never existed at all.
+      Let's get you back on course.
+    </p>
+    <div class="actions">
+      <a href="/" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/>
+        </svg>
+        Back to Home
+      </a>
+      <button class="btn btn-ghost" onclick="history.back()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+        </svg>
+        Go Back
+      </button>
+    </div>
+  </main>
+
+  <div class="footer">ERROR <span>404</span> · PAGE NOT FOUND</div>
+
+<script>
+  // Starfield particles
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+  let w, h;
+
+  function resize() {
+    w = canvas.width = window.innerWidth * devicePixelRatio;
+    h = canvas.height = window.innerHeight * devicePixelRatio;
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+  }
+
+  function initStars() {
+    const count = Math.floor((window.innerWidth * window.innerHeight) / 6000);
+    stars = [];
+    for (let i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.6 * devicePixelRatio + 0.3,
+        vx: (Math.random() - 0.5) * 0.15 * devicePixelRatio,
+        vy: (Math.random() - 0.5) * 0.15 * devicePixelRatio,
+        tw: Math.random() * Math.PI * 2,
+        twSpeed: 0.01 + Math.random() * 0.03,
+        hue: Math.random() < 0.15 ? (Math.random() < 0.5 ? 280 : 330) : 0
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    for (const s of stars) {
+      s.x += s.vx;
+      s.y += s.vy;
+      s.tw += s.twSpeed;
+
+      if (s.x < 0) s.x = w;
+      if (s.x > w) s.x = 0;
+      if (s.y < 0) s.y = h;
+      if (s.y > h) s.y = 0;
+
+      const alpha = 0.5 + Math.sin(s.tw) * 0.4;
+      if (s.hue) {
+        ctx.fillStyle = `hsla(${s.hue}, 90%, 70%, ${alpha})`;
+      } else {
+        ctx.fillStyle = `rgba(255, 255, 255, ${alpha * 0.8})`;
+      }
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', () => { resize(); initStars(); });
+  resize();
+  initStars();
+  draw();
+</script>
+</body>
+</html>
